@@ -253,7 +253,7 @@ footer small{font-size:13px;color:#9aa0b4}
 <script>
 {
   // Paste the Brevo form action URL here once the Brevo form exists.
-  const BREVO_ACTION = "";
+  const BREVO_ACTION = "https://d3c0732c.sibforms.com/serve/MUIFANaZ7wkhxxT3nqXz91JiRT0sILaxtE_g2Yb8zescALEhivyunJzsWmZ9xqi6v-AMssARAKzX7C5c2FAYKumP4cERjXvPuo_i6gV8dbnaus0_SrfUPjN0a5iFHa9kNqxBFAi7kQ3l0HiCpsz9G04Z_BM-c5RyNUsvoQniDY4aYCxw-K1v2oaVPxfxaLIDVh8GC-zxHysW2w7wNA==";
   const form = document.getElementById("lead");
   const card = document.getElementById("card");
   const err = document.getElementById("err");
@@ -275,9 +275,9 @@ footer small{font-size:13px;color:#9aa0b4}
       const data = new FormData();
       data.append("FIRSTNAME", fname.value.trim());
       data.append("EMAIL", email.value.trim());
-      data.append("OPT_IN", "1");
       data.append("email_address_check", "");
-      data.append("locale", "he");
+      data.append("locale", "en");
+      data.append("html_type", "simple");
       try { await fetch(BREVO_ACTION, { method: "POST", body: data, mode: "no-cors" }); }
       catch (x) { go.disabled = false; go.textContent = "שלחו לי את הערכה בחינם"; err.textContent = "משהו השתבש. נסו שוב בעוד רגע."; return; }
     }
